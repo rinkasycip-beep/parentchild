@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Your Child — A Parent Check-In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1B2A41;--page:#131c2e;--maroon:#7B1C2E;--maroon-soft:#a8384b;--teal:#2A9D8F;--ink:#eef2f7;--muted:#9fb0c4;--line:rgba(255,255,255,.10);--card:#1f2f49}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding:24px 18px 60px}
+  .wrap{max-width:680px;margin:0 auto}
+  .topbar{display:flex;justify-content:flex-end;margin-bottom:14px}
+  .langtoggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.03)}
+  .langbtn{appearance:none;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;letter-spacing:.06em;padding:7px 16px;cursor:pointer}
+  .langbtn.active{background:var(--maroon);color:#fff}
+  .langbtn:focus-visible{outline:2px solid var(--maroon-soft);outline-offset:2px}
+  h1{font-family:'Playfair Display',serif;font-weight:600;font-size:2rem;line-height:1.15;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:1.02rem;margin:0 0 26px}
+  .ground{background:linear-gradient(180deg,rgba(123,28,46,.16),rgba(123,28,46,.04));border:1px solid rgba(168,56,75,.4);border-radius:16px;padding:20px 22px;margin-bottom:30px}
+  .ground strong{font-family:'Playfair Display',serif;font-weight:600;color:var(--maroon-soft);display:block;margin-bottom:6px;font-size:1.12rem}
+  .ground p{margin:0;color:#e3d2d6}
+  .section-eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon-soft);font-weight:600;margin:34px 0 12px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-bottom:14px}
+  .q-text{font-size:1.04rem;margin-bottom:14px;color:#f3f7fb}
+  .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .opt{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:11px;padding:12px 6px;font-family:inherit;font-size:.92rem;cursor:pointer;transition:transform .08s ease,background .15s ease,border-color .15s ease;text-align:center}
+  .opt:hover{border-color:rgba(168,56,75,.55)}
+  .opt:focus-visible{outline:2px solid var(--maroon-soft);outline-offset:2px}
+  .opt[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff;font-weight:600;transform:translateY(-1px)}
+  .open label{display:block;font-size:.95rem;color:#dbe5f0;margin:0 0 8px}
+  .open textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;color:var(--ink);font-family:inherit;font-size:1rem;padding:12px 13px;min-height:84px;resize:vertical}
+  .open textarea:focus-visible{outline:2px solid var(--maroon-soft);outline-offset:1px;border-color:var(--maroon)}
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:30px}
+  .contact label{display:block;font-size:.9rem;color:var(--muted);margin:0 0 6px}
+  .contact input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:inherit;font-size:1rem;padding:11px 13px;margin-bottom:16px}
+  .contact input:focus-visible{outline:2px solid var(--maroon-soft);outline-offset:1px;border-color:var(--maroon)}
+  .row{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+  .cta{width:100%;border:none;border-radius:12px;background:var(--maroon);color:#fff;font-family:'DM Sans';font-weight:600;font-size:1.05rem;padding:15px;cursor:pointer;margin-top:6px;transition:background .15s ease}
+  .cta:hover{background:var(--maroon-soft)}
+  .note{color:var(--muted);font-size:.84rem;margin-top:12px;text-align:center}
+  .err{color:#ffb4a8;font-size:.9rem;margin-top:10px;min-height:1.2em}
+  #done{display:none;text-align:center;padding:30px 10px}
+  #done h2{font-family:'Playfair Display',serif;font-weight:600;font-size:1.7rem;margin:0 0 14px;color:var(--maroon-soft)}
+  #done p{color:#dbe5f0;max-width:520px;margin:0 auto 16px}
+  #done .book{display:inline-block;text-decoration:none;background:var(--teal);color:#06231f;font-weight:600;border-radius:12px;padding:14px 26px;margin-top:8px}
+  #hidden-frame{display:none}
+  @media (max-width:480px){.opts{grid-template-columns:1fr;gap:7px}.row{grid-template-columns:1fr}h1{font-size:1.7rem}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="form-view">
+    <div class="topbar">
+      <div class="langtoggle" role="group" aria-label="Language">
+        <button id="btn-en" class="langbtn active" type="button">EN</button>
+        <button id="btn-tl" class="langbtn" type="button">TL</button>
+      </div>
+    </div>
+
+    <h1 id="t-title">Understanding Your Child</h1>
+    <p class="sub" id="t-sub">A parent check-in. This isn't a diagnosis — it's a starting point for a conversation.</p>
+
+    <div class="ground">
+      <strong id="t-groundH">Before you begin.</strong>
+      <p id="t-groundP">Take a slow breath. Answer from what you actually see at home and in daily life — not what you think should be happening. The things that don't show up at school often matter most here.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="section-eyebrow" id="t-openEyebrow">In your words</div>
+    <div class="q open">
+      <label id="t-lblSchool" for="school">What does your child's teacher or school say about them?</label>
+      <textarea id="school"></textarea>
+    </div>
+    <div class="q open">
+      <label id="t-lblHome" for="home">What does a hard day at home look like?</label>
+      <textarea id="home"></textarea>
+    </div>
+
+    <div class="contact">
+      <div class="section-eyebrow" id="t-sendEyebrow" style="margin-top:0">Where to send this</div>
+      <label id="t-lblPName" for="pname">Your name</label>
+      <input id="pname" type="text" autocomplete="off">
+      <label id="t-lblPEmail" for="pemail">Your email</label>
+      <input id="pemail" type="email" autocomplete="off">
+      <div class="row">
+        <div><label id="t-lblChName" for="chname">Child's first name</label><input id="chname" type="text" autocomplete="off"></div>
+        <div><label id="t-lblChAge" for="chage">Child's age</label><input id="chage" type="text" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <button class="cta" id="submitBtn">Send my responses</button>
+      <div class="err" id="err"></div>
+      <div class="note" id="t-note">Your responses go directly to Rinka. You'll see a confirmation, not a score.</div>
+    </div>
+  </div>
+
+  <div id="done">
+    <h2 id="t-doneH">Thank you — your responses are with Rinka.</h2>
+    <p id="t-doneP1">This isn't a label or a diagnosis. It's a careful picture of how your child experiences their world, including the parts that stay hidden at school. There's a lot of room here for support that fits how your child is actually wired.</p>
+    <p id="t-doneP2">Book a time to walk through what this means together:</p>
+    <a class="book" id="t-book" href="https://tidycal.com/rinkasycip" target="_blank" rel="noopener">Book a session</a>
+  </div>
+</div>
+
+<iframe name="hidden-frame" id="hidden-frame"></iframe>
+<form id="post-form" action="" method="POST" target="hidden-frame" style="display:none"></form>
+
+<script>
+  /* ─────────────────────────────────────────────────────────────
+     SWAP THIS for the parent-specific Formspree form ID.        */
+  const FORMSPREE_ID = "xwvwoell";
+  /* ───────────────────────────────────────────────────────────── */
+
+  let LANG = "en";
+
+  const T = {
+    en:{
+      title:"Understanding Your Child",
+      sub:"A parent check-in. This isn't a diagnosis — it's a starting point for a conversation.",
+      groundH:"Before you begin.",
+      groundP:"Take a slow breath. Answer from what you actually see at home and in daily life — not what you think should be happening. The things that don't show up at school often matter most here.",
+      openEyebrow:"In your words",
+      lblSchool:"What does your child's teacher or school say about them?",
+      phSchool:"e.g. 'quiet, no problems, doing fine'…",
+      lblHome:"What does a hard day at home look like?",
+      phHome:"What you see, what sets it off, how it ends…",
+      sendEyebrow:"Where to send this",
+      lblPName:"Your name", lblPEmail:"Your email",
+      lblChName:"Child's first name", lblChAge:"Child's age",
+      submit:"Send my responses",
+      note:"Your responses go directly to Rinka. You'll see a confirmation, not a score.",
+      doneH:"Thank you — your responses are with Rinka.",
+      doneP1:"This isn't a label or a diagnosis. It's a careful picture of how your child experiences their world, including the parts that stay hidden at school. There's a lot of room here for support that fits how your child is actually wired.",
+      doneP2:"Book a time to walk through what this means together:",
+      book:"Book a session",
+      errAll:(n)=>`Please answer all 20 — ${n} left to go.`,
+      errEmail:"Please add your email."
+    },
+    tl:{
+      title:"Pag-unawa sa Inyong Anak",
+      sub:"Isang check-in para sa magulang. Hindi ito diagnosis — simula lang ito ng usapan.",
+      groundH:"Bago po magsimula.",
+      groundP:"Huminga po muna kayo nang malalim. Sumagot po base sa aktuwal na nakikita ninyo sa bahay at sa araw-araw — hindi sa inaakala ninyong dapat mangyari. Ang mga bagay na hindi lumalabas sa paaralan ang kadalasang pinakamahalaga rito.",
+      openEyebrow:"Sa inyong sariling salita",
+      lblSchool:"Ano ang sinasabi ng guro o paaralan tungkol sa inyong anak?",
+      phSchool:"hal. 'tahimik, walang problema, okay naman'…",
+      lblHome:"Ano ang hitsura ng isang mahirap na araw sa bahay?",
+      phHome:"Ano ang nakikita ninyo, ano ang nagsisimula nito, paano nagtatapos…",
+      sendEyebrow:"Saan ipapadala ito",
+      lblPName:"Pangalan ninyo", lblPEmail:"Email ninyo",
+      lblChName:"First name ng anak", lblChAge:"Edad ng anak",
+      submit:"Ipadala ang mga sagot ko",
+      note:"Ang mga sagot ninyo ay direktang mapupunta kay Rinka. Makikita ninyo ang isang kumpirmasyon, hindi score.",
+      doneH:"Salamat po — nasa kay Rinka na ang mga sagot ninyo.",
+      doneP1:"Hindi po ito label o diagnosis. Isa itong maingat na larawan ng kung paano nararanasan ng inyong anak ang kanyang mundo, kasama ang mga bahaging nananatiling nakatago sa paaralan. Maraming puwang dito para sa suportang tugma sa kung paano talaga gumagana ang isip at katawan ng inyong anak.",
+      doneP2:"Mag-book po ng oras para pag-usapan natin kung ano ang ibig sabihin nito:",
+      book:"Mag-book ng session",
+      errAll:(n)=>`Pakisagot po lahat ng 20 — ${n} pa ang natitira.`,
+      errEmail:"Pakilagay po ang email ninyo."
+    }
+  };
+
+  // domain: GAP | EF | AUT | EMO
+  const QUESTIONS = [
+    {sec:{en:"At school vs. at home",tl:"Sa paaralan kumpara sa bahay"}, id:1, domain:"GAP",
+      en:"Teachers describe my child as doing fine, but home looks much harder than that.",
+      tl:"Sinasabi ng mga guro na maayos naman ang anak ko, pero mas mahirap ang totoong nangyayari sa bahay."},
+    {sec:{en:"At school vs. at home",tl:"Sa paaralan kumpara sa bahay"}, id:2, domain:"GAP",
+      en:"My child holds it together through the school day, then melts down, shuts down, or unravels once home.",
+      tl:"Kaya ng anak kong pigilan ang sarili buong araw sa paaralan, pero pagdating sa bahay ay nagme-meltdown, nagsasara, o nawawalan ng kontrol."},
+    {sec:{en:"At school vs. at home",tl:"Sa paaralan kumpara sa bahay"}, id:3, domain:"GAP",
+      en:"After school my child seems drained or \u201ccrashes\u201d \u2014 needs to be alone, or can't take any more demands.",
+      tl:"Pagkatapos ng klase, parang ubos na ubos ang anak ko o \u2018bumabagsak\u2019 \u2014 kailangang mag-isa, o hindi na kayang tumanggap ng anumang hihiling pa sa kanya."},
+    {sec:{en:"Getting things done",tl:"Pagtapos ng mga gawain"}, id:4, domain:"EF",
+      en:"My child struggles to start tasks, even ones they're capable of or even want to do.",
+      tl:"Nahihirapan ang anak ko magsimula ng gawain, kahit 'yong kaya naman niya o gusto pa nga niyang gawin."},
+    {sec:{en:"Getting things done",tl:"Pagtapos ng mga gawain"}, id:5, domain:"EF",
+      en:"My child avoids or resists everyday requests \u2014 even small or fun ones \u2014 especially when it feels like being told what to do.",
+      tl:"Iniiwasan o nilalabanan ng anak ko ang mga pang-araw-araw na pakiusap \u2014 kahit maliit o masaya \u2014 lalo na kapag pakiramdam niya ay inuutusan siya."},
+    {sec:{en:"Getting things done",tl:"Pagtapos ng mga gawain"}, id:6, domain:"EF",
+      en:"My child uses delay, negotiation, distraction, or \u201cI can't\u201d when asked to do something, more than other kids their age.",
+      tl:"Gumagamit ang anak ko ng pagpapaliban, pakikipagtawaran, pag-iiba ng usapan, o \u2018hindi ko kaya\u2019 kapag pinagagawa ng isang bagay \u2014 mas madalas kaysa sa ibang bata sa edad niya."},
+    {sec:{en:"Getting things done",tl:"Pagtapos ng mga gawain"}, id:7, domain:"EF",
+      en:"The harder I push, the more my child digs in, freezes, or shuts down.",
+      tl:"Kapag mas pinipilit ko, mas lalong tumitigas, natitigilan, o nagsasara ang anak ko."},
+    {sec:{en:"Getting things done",tl:"Pagtapos ng mga gawain"}, id:8, domain:"EF",
+      en:"My child can do something easily one day and seem genuinely unable to do the same thing the next.",
+      tl:"May araw na kayang-kaya ng anak ko ang isang bagay, tapos kinabukasan ay parang talagang hindi na niya kaya ang parehong bagay."},
+    {sec:{en:"Withdrawal and connection",tl:"Pag-urong at koneksyon"}, id:9, domain:"AUT",
+      en:"My child has pulled away from family, friends, or activities they used to enjoy.",
+      tl:"Umuurong ang anak ko mula sa pamilya, mga kaibigan, o mga gawaing dati niyang kinagigiliwan."},
+    {sec:{en:"Withdrawal and connection",tl:"Pag-urong at koneksyon"}, id:10, domain:"AUT",
+      en:"My child needs a lot of alone time to recover from ordinary days.",
+      tl:"Kailangan ng anak ko ng maraming oras na mag-isa para makabawi kahit sa ordinaryong araw."},
+    {sec:{en:"Withdrawal and connection",tl:"Pag-urong at koneksyon"}, id:11, domain:"AUT",
+      en:"My child is bright, but handles feelings or social situations as if younger than their age.",
+      tl:"Matalino ang anak ko, pero ang pagharap niya sa damdamin o sa social na sitwasyon ay parang mas bata pa sa edad niya."},
+    {sec:{en:"Senses and environment",tl:"Pandama at kapaligiran"}, id:12, domain:"AUT",
+      en:"Certain sounds, lights, textures, or smells bother my child far more than other kids.",
+      tl:"May mga tunog, ilaw, tekstura, o amoy na sobrang nakakaabala sa anak ko kaysa sa ibang bata."},
+    {sec:{en:"Senses and environment",tl:"Pandama at kapaligiran"}, id:13, domain:"AUT",
+      en:"My child is particular about food \u2014 textures, smells, look \u2014 and the list of \u201cokay\u201d foods is narrow.",
+      tl:"Mapili ang anak ko sa pagkain \u2014 sa tekstura, amoy, hitsura \u2014 at kakaunti lang ang mga pagkaing \u2018okay\u2019 para sa kanya."},
+    {sec:{en:"Senses and environment",tl:"Pandama at kapaligiran"}, id:14, domain:"AUT",
+      en:"My child reacts strongly to how clothing feels (tags, seams, fabric, fit).",
+      tl:"Matindi ang reaksyon ng anak ko sa pakiramdam ng damit (tatak, tahi, tela, sukat)."},
+    {sec:{en:"Routine, change, transitions",tl:"Routine, pagbabago, at transisyon"}, id:15, domain:"AUT",
+      en:"Sudden changes to plans or routine are very hard for my child.",
+      tl:"Napakahirap para sa anak ko ang biglaang pagbabago ng plano o routine."},
+    {sec:{en:"Routine, change, transitions",tl:"Routine, pagbabago, at transisyon"}, id:16, domain:"AUT",
+      en:"Moving from one activity to the next causes friction, distress, or refusal.",
+      tl:"Ang paglipat mula sa isang gawain patungo sa susunod ay nagdudulot ng hidwaan, pagkabalisa, o pagtanggi."},
+    {sec:{en:"Routine, change, transitions",tl:"Routine, pagbabago, at transisyon"}, id:17, domain:"AUT",
+      en:"My child leans on routine, rules, or sameness to feel okay.",
+      tl:"Umaasa ang anak ko sa routine, mga patakaran, o pagkakapareho para maging okay ang pakiramdam niya."},
+    {sec:{en:"Big feelings",tl:"Malalaking damdamin"}, id:18, domain:"EMO",
+      en:"My child's emotions arrive fast and big, and take a long time to settle.",
+      tl:"Dumarating nang mabilis at malaki ang damdamin ng anak ko, at matagal bago kumalma."},
+    {sec:{en:"Big feelings",tl:"Malalaking damdamin"}, id:19, domain:"EMO",
+      en:"Small things can set off a reaction much bigger than the situation seems to call for.",
+      tl:"Kayang mag-trigger ng maliliit na bagay ng reaksyong mas malaki kaysa sa nararapat sa sitwasyon."},
+    {sec:{en:"Big feelings",tl:"Malalaking damdamin"}, id:20, domain:"EMO",
+      en:"My child worries a lot, or seems anxious underneath the behavior.",
+      tl:"Madalas mag-alala ang anak ko, o parang may pagkabalisa sa ilalim ng kanyang mga kilos."}
+  ];
+  const OPTIONS = [
+    {en:"Often", tl:"Madalas", val:3},
+    {en:"Sometimes", tl:"Minsan", val:2},
+    {en:"Rarely / never", tl:"Bihira / hindi", val:0}
+  ];
+
+  const answers = {};
+  const qWrap = document.getElementById('questions');
+
+  function renderQuestions(){
+    qWrap.innerHTML="";
+    let lastSec="";
+    QUESTIONS.forEach(q=>{
+      const secLabel=q.sec[LANG];
+      if(secLabel!==lastSec){
+        const eb=document.createElement('div'); eb.className='section-eyebrow'; eb.textContent=secLabel;
+        qWrap.appendChild(eb); lastSec=secLabel;
+      }
+      const card=document.createElement('div'); card.className='q';
+      const t=document.createElement('div'); t.className='q-text'; t.textContent=q[LANG];
+      const opts=document.createElement('div'); opts.className='opts';
+      OPTIONS.forEach(o=>{
+        const b=document.createElement('button');
+        b.type='button'; b.className='opt'; b.textContent=o[LANG];
+        b.setAttribute('aria-pressed', answers[q.id]===o.val ? 'true':'false');
+        b.addEventListener('click',()=>{
+          answers[q.id]=o.val;
+          opts.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+          b.setAttribute('aria-pressed','true');
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(t); card.appendChild(opts); qWrap.appendChild(card);
+    });
+  }
+
+  function applyStatic(){
+    const s=T[LANG];
+    document.documentElement.lang = LANG==="tl" ? "tl":"en";
+    const set=(id,val)=>{document.getElementById(id).textContent=val;};
+    set('t-title',s.title); set('t-sub',s.sub); set('t-groundH',s.groundH); set('t-groundP',s.groundP);
+    set('t-openEyebrow',s.openEyebrow); set('t-lblSchool',s.lblSchool); set('t-lblHome',s.lblHome);
+    set('t-sendEyebrow',s.sendEyebrow); set('t-lblPName',s.lblPName); set('t-lblPEmail',s.lblPEmail);
+    set('t-lblChName',s.lblChName); set('t-lblChAge',s.lblChAge); set('submitBtn',s.submit); set('t-note',s.note);
+    set('t-doneH',s.doneH); set('t-doneP1',s.doneP1); set('t-doneP2',s.doneP2); set('t-book',s.book);
+    document.getElementById('school').placeholder=s.phSchool;
+    document.getElementById('home').placeholder=s.phHome;
+    document.getElementById('btn-en').classList.toggle('active',LANG==="en");
+    document.getElementById('btn-tl').classList.toggle('active',LANG==="tl");
+  }
+
+  function setLang(l){ LANG=l; applyStatic(); renderQuestions(); }
+  document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
+  document.getElementById('btn-tl').addEventListener('click',()=>setLang('tl'));
+
+  function band(score,max){const p=score/max;if(p>=0.75)return"Strong";if(p>=0.55)return"Moderate";if(p>=0.35)return"Some";return"Minimal";}
+  function sumDomain(d){let s=0,m=0;QUESTIONS.filter(q=>q.domain===d).forEach(q=>{s+=(answers[q.id]||0);m+=3;});return{s,m};}
+
+  document.getElementById('submitBtn').addEventListener('click',()=>{
+    const err=document.getElementById('err');
+    const answered=Object.keys(answers).length;
+    if(answered<QUESTIONS.length){ err.textContent=T[LANG].errAll(QUESTIONS.length-answered); return; }
+    const email=document.getElementById('pemail').value.trim();
+    if(!email || !email.includes('@')){ err.textContent=T[LANG].errEmail; return; }
+    err.textContent="";
+
+    const gap=sumDomain('GAP'), ef=sumDomain('EF'), aut=sumDomain('AUT'), emo=sumDomain('EMO');
+    const gapBand=band(gap.s,gap.m), efBand=band(ef.s,ef.m), autBand=band(aut.s,aut.m), emoBand=band(emo.s,emo.m);
+    const elevated=x=>(x==="Strong"||x==="Moderate");
+    const school=document.getElementById('school').value.trim();
+    // "school reports fine" detector — EN + TL terms
+    const schoolFine=/fine|good|no problem|okay|ok\b|quiet|model|well behaved|excellent|maayos|walang problema|tahimik|mabait|magaling|ayos|walang reklamo/i.test(school);
+    const radarFlag=( elevated(gapBand) && (elevated(autBand)||elevated(efBand)) )
+      ? (schoolFine ? "STRONG \u2014 masks at school, struggles at home" : "Possible \u2014 review school vs. home gap")
+      : "Not indicated";
+
+    const fields={
+      "01_SchoolHome_gap":`${gapBand} (${gap.s}/${gap.m})`,
+      "02_UnderRadar_flag":radarFlag,
+      "03_Autism_signal":`${autBand} (${aut.s}/${aut.m})`,
+      "04_ADHD_EF_signal":`${efBand} (${ef.s}/${ef.m})`,
+      "05_Emotional_anxiety":`${emoBand} (${emo.s}/${emo.m})`,
+      "06_Parent_name":document.getElementById('pname').value.trim()||"(not given)",
+      "07_Child_name":document.getElementById('chname').value.trim()||"(not given)",
+      "08_Child_age":document.getElementById('chage').value.trim()||"(not given)",
+      "09_School_says":school||"(blank)",
+      "10_Hard_day_home":document.getElementById('home').value.trim()||"(blank)",
+      "email":email,"_replyto":email,
+      "_subject":`Parent ND check-in \u2014 ${document.getElementById('chname').value.trim()||'child'} (age ${document.getElementById('chage').value.trim()||'?'})`,
+      "language_used":LANG.toUpperCase(),
+      "tool":"Parent check-in"
+    };
+    const form=document.getElementById('post-form');
+    form.action=`https://formspree.io/f/${FORMSPREE_ID}`;
+    form.innerHTML="";
+    Object.entries(fields).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;form.appendChild(i);});
+    form.submit();
+
+    document.getElementById('form-view').style.display='none';
+    document.getElementById('done').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // init
+  applyStatic(); renderQuestions();
+</script>
+</body>
+</html>
